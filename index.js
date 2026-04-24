@@ -6,9 +6,8 @@ app.use(cors());
 app.use(express.json());
 
 // ─── IDENTITY ────────────────────────────────────────────────────────────────
-const USER_ID = "yourname_ddmmyyyy";          // ← REPLACE with your name_dob
-const EMAIL_ID = "you@srmist.edu.in";          // ← REPLACE with your college email
-const COLLEGE_ROLL = "RA2111003010001";         // ← REPLACE with your roll number
+// ─── IDENTITY ────────────────────────────────────────────────────────────────
+// Now dynamic: values come from request body
 
 // ─── VALIDATION ──────────────────────────────────────────────────────────────
 const EDGE_REGEX = /^[A-Z]->[A-Z]$/;
@@ -149,7 +148,7 @@ function treeDepth(node, children) {
 // ─── MAIN HANDLER ────────────────────────────────────────────────────────────
 app.post('/bfhl', (req, res) => {
   try {
-    const { data } = req.body;
+    const { data, user_id, email_id, college_roll_number } = req.body;
 
     if (!Array.isArray(data)) {
       return res.status(400).json({ error: 'data must be an array' });
@@ -200,9 +199,9 @@ app.post('/bfhl', (req, res) => {
     }
 
     return res.json({
-      user_id: USER_ID,
-      email_id: EMAIL_ID,
-      college_roll_number: COLLEGE_ROLL,
+      user_id: user_id || "",
+      email_id: email_id || "",
+      college_roll_number: college_roll_number || "",
       hierarchies,
       invalid_entries,
       duplicate_edges,

@@ -557,6 +557,19 @@
 
   <!-- Input -->
   <div class="card">
+    <div class="card-label">User Details</div>
+    <div class="url-row" style="margin-bottom:10px">
+      <span class="url-label">User ID</span>
+      <input type="text" id="userId" placeholder="fullname_ddmmyyyy"/>
+    </div>
+    <div class="url-row" style="margin-bottom:10px">
+      <span class="url-label">Email</span>
+      <input type="email" id="emailId" placeholder="your@email.com"/>
+    </div>
+    <div class="url-row" style="margin-bottom:18px">
+      <span class="url-label">Roll No.</span>
+      <input type="text" id="rollNo" placeholder="Your Roll Number"/>
+    </div>
     <div class="card-label">Input Edges</div>
     <textarea id="inputData" placeholder='Enter edges, one per line or comma-separated&#10;&#10;Example:&#10;A->B&#10;A->C&#10;B->D&#10;C->E, E->F&#10;X->Y, Y->Z, Z->X'></textarea>
     <div class="hint">Each edge: <span>UPPERCASE_LETTER -> UPPERCASE_LETTER</span>  e.g. <span>A->B</span></div>
@@ -588,8 +601,12 @@ async function handleSubmit(e) {
   const raw = document.getElementById('inputData').value.trim();
   const apiBase = document.getElementById('apiUrl').value.trim().replace(/\/$/, '');
   const out = document.getElementById('output');
+  const userId = document.getElementById('userId').value.trim();
+  const emailId = document.getElementById('emailId').value.trim();
+  const rollNo = document.getElementById('rollNo').value.trim();
 
   if (!raw) { out.innerHTML = '<div class="error-box">Please enter at least one edge.</div>'; return; }
+  if (!userId || !emailId || !rollNo) { out.innerHTML = '<div class="error-box">Please fill all user details.</div>'; return; }
 
   // Parse input: support newlines and commas
   const data = raw.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
@@ -601,7 +618,12 @@ async function handleSubmit(e) {
     const res = await fetch(`${apiBase}/bfhl`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ data })
+      body: JSON.stringify({
+        data,
+        user_id: userId,
+        email_id: emailId,
+        college_roll_number: rollNo
+      })
     });
 
     if (!res.ok) throw new Error(`HTTP ${res.status}: ${res.statusText}`);
